@@ -21,7 +21,7 @@ This project is intended as a learning exercise to understand how Unix shells wo
 
 ## Technologies Used
 
-- C++17
+- C++20
 - POSIX System Calls
   - `fork()`
   - `execvp()`
