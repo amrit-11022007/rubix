@@ -35,6 +35,13 @@ This project is intended as a learning exercise to understand how Unix shells wo
 ```
 .
 ├── main.cpp
+├── lexer
+│   ├── lexer.cpp
+│   └── lexer.h
+├── parser
+│   ├── parser.cpp
+│   └── parser.h
+├── LICENSE
 └── README.md
 ```
 
@@ -45,7 +52,7 @@ This project is intended as a learning exercise to understand how Unix shells wo
 Compile using g++:
 
 ```bash
-g++ -std=c++17 main.cpp -o rubix
+g++ -std=c++20 main.cpp lexer/lexer.cpp parser/parser.cpp -o main
 ```
 
 ---
@@ -53,7 +60,7 @@ g++ -std=c++17 main.cpp -o rubix
 ## Running
 
 ```bash
-./rubix
+./main
 ```
 
 Example:
@@ -96,8 +103,6 @@ This is an educational shell and currently does **not** support:
 - Environment variable expansion
 - Quoted strings
 - Multiple commands on one line
-
-> **Note:** The current implementation of `cd` runs in the child process. Since directory changes do not affect the parent shell, `cd` does not persist after the command finishes. This can be fixed by handling `cd` in the parent process before calling `fork()`.
 
 ---
 
