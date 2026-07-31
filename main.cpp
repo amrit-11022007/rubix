@@ -3,6 +3,7 @@
 #include <sys/wait.h>
 #include <string>
 #include <vector>
+#include <fcntl.h>
 
 #include "lexer/lexer.h"
 #include "parser/parser.h"
@@ -46,11 +47,27 @@ int main()
     pid_t rc = fork();
     if (rc < 0)
     {
-      std::cerr << "Some error occured, try again." << '\n';
-      exit(1);
+      perror("fork failed.");
     }
     else if (rc == 0)
     {
+      if (!cmd.output_redirection.empty())
+      {
+        int fd = open(cmd.output_redirection.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (fd == -1)
+        {
+          perror("cannot open file.");
+          exit(EXIT_FAILURE);
+        }
+        if (dup2(fd, STDOUT_FILENO) == -1)
+        {
+          perror("dup2 failed.");
+          close(fd);
+          exit(EXIT_FAILURE);
+        }
+        close(fd);
+      }
+
       std::vector<char *> exec_args;
       for (auto &arg : cmd.args)
       {
@@ -59,7 +76,7 @@ int main()
       exec_args.push_back(nullptr);
       execvp(exec_args[0], exec_args.data());
       perror("execvp");
-      exit(1);
+      exit(EXIT_FAILURE);
     }
     else
     {

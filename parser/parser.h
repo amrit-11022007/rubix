@@ -4,11 +4,11 @@
 #include <iostream>
 #include "../lexer/lexer.h"
 
-struct Commands 
+struct Commands
 {
-  std::vector<std::string> args;
+	std::vector<std::string> args;
 	std::string input_redirection;
 	std::string output_redirection;
 };
 
-Commands parser(const std::vector<Token>& tokens);
+Commands parser(const std::vector<Token> &tokens);
