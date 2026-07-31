@@ -3,54 +3,66 @@
 #include <sys/wait.h>
 #include <string>
 #include <vector>
-#include <sstream>
 
-std::vector<std::string> lexer(const std::string& input) {
-    std::vector<std::string> tokens;
-    std::stringstream ss(input);
-    std::string word;
-    while (ss >> word) {
-        tokens.push_back(word);
-    }
-    return tokens;
-}
+#include "lexer/lexer.h"
+#include "parser/parser.h"
 
-int main() {
-  while (true) {
-    std::cout << "rubix >>";
+int main()
+{
+  while (true)
+  {
+    std::cout << "rubix >> ";
     std::string input;
-    if (!std::getline(std::cin, input)) {
+    if (!std::getline(std::cin, input))
+    {
       break;
     }
-    if (input.empty()) {
+    if (input.empty())
+    {
       continue;
     }
-    if (input == "exit") {
+    if (input == "exit")
+    {
       break;
     }
+    std::vector<Token> token = lexer(input);
+    Commands cmd = parser(token);
+    if (cmd.args.empty())
+    {
+      continue;
+    }
+    if (cmd.args[0] == "cd")
+    {
+      if (cmd.args.size() > 1)
+      {
+        if (chdir(cmd.args[1].c_str()) != 0)
+        {
+          perror("cd");
+        }
+      }
+      continue;
+    }
+
     pid_t rc = fork();
-    if (rc < 0) {
+    if (rc < 0)
+    {
       std::cerr << "Some error occured, try again." << '\n';
       exit(1);
-    } else if (rc == 0) {
-      std::vector<std::string> getTokens = lexer(input);
-      if (getTokens[0] == "cd") {
-        if (getTokens.size() > 1) {
-          if (chdir(getTokens[1].c_str()) != 0) {
-            perror("cd");
-          }
-        }
-        continue;
+    }
+    else if (rc == 0)
+    {
+      std::vector<char *> exec_args;
+      for (auto &arg : cmd.args)
+      {
+        exec_args.push_back(arg.data());
       }
-      std::vector<char*> args;
-      for (auto& arg: getTokens) {
-        args.push_back(arg.data());
-      }
-      args.push_back(nullptr);
-      execvp(args[0], args.data());
+      exec_args.push_back(nullptr);
+      execvp(exec_args[0], exec_args.data());
       perror("execvp");
       exit(1);
-    } else {
+    }
+    else
+    {
       waitpid(rc, nullptr, 0);
     }
   }
