@@ -15,6 +15,14 @@ Commands parser(const std::vector<Token> &tokens)
 				i++;
 			}
 		}
+		else if (tokens[i].type == TokenType::REDIRECT_IN)
+		{
+			if (i + 1 < tokens.size() && tokens[i + 1].type == TokenType::WORD)
+			{
+				cmd.input_redirection = tokens[i + 1].value;
+				i++;
+			}
+		}
 		else if (tokens[i].type == TokenType::WORD)
 		{
 			cmd.args.push_back(tokens[i].value);

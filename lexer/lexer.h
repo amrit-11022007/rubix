@@ -8,6 +8,7 @@ enum class TokenType
 	WORD,
 	PIPE,
 	REDIRECT_OUT,
+	REDIRECT_IN,
 	END_OF_FILE
 };
 

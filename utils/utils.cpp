@@ -52,3 +52,17 @@ void FileDescriptor::outputRedirectionFunction()
     exit(EXIT_FAILURE);
   }
 }
+
+void FileDescriptor::inputRedirectionFunction()
+{
+  if (m_fd == -1)
+  {
+    perror("error reading file.");
+    exit(EXIT_FAILURE);
+  }
+  if (dup2(m_fd, STDIN_FILENO) == -1)
+  {
+    perror("redirection failed");
+    exit(EXIT_FAILURE);
+  }
+}

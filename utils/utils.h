@@ -19,4 +19,5 @@ public:
   inline int getfd() const { return m_fd; }
   void setfd(int new_fd) { m_fd = new_fd; }
   void outputRedirectionFunction();
+  void inputRedirectionFunction();
 };

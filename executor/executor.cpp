@@ -63,6 +63,11 @@ void Executor::execute_external(const Commands &cmd)
       FileDescriptor fd(open(cmd.output_redirection.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644));
       fd.outputRedirectionFunction();
     }
+    if (!cmd.input_redirection.empty())
+    {
+      FileDescriptor fd(open(cmd.input_redirection.c_str(), O_RDONLY));
+      fd.inputRedirectionFunction();
+    }
 
     std::vector<const char *> exec_args = Utils::to_c_string(cmd.args);
     execvp(exec_args[0], const_cast<char **>(exec_args.data()));
