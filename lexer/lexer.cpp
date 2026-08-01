@@ -22,7 +22,7 @@ std::vector<Token> lexer(const std::string &input)
       continue;
     }
     // Redirect out
-    if (input[i] == '>' && input[i + 1] != '>')
+    if (input[i] == '>' && (i + 1 >= input.length() || input[i + 1] != '>'))
     {
       tokens.push_back({TokenType::REDIRECT_OUT, ">"});
       i++;
