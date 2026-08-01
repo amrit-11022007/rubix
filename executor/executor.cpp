@@ -64,8 +64,8 @@ void Executor::execute_external(const Commands &cmd)
       fd.outputRedirectionFunction();
     }
 
-    std::vector<char *> exec_args = Utils::to_c_string(cmd.args);
-    execvp(exec_args[0], exec_args.data());
+    std::vector<const char *> exec_args = Utils::to_c_string(cmd.args);
+    execvp(exec_args[0], const_cast<char **>(exec_args.data()));
     perror("execvp");
     exit(EXIT_FAILURE);
   }

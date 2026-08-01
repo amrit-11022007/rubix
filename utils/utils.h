@@ -5,7 +5,7 @@
 
 namespace Utils
 {
-  std::vector<char *> to_c_string(std::vector<std::string> &vec);
+  std::vector<const char *> to_c_string(const std::vector<std::string> &vec);
   void emptycd();
 }
 

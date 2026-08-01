@@ -6,13 +6,13 @@
 
 #include "utils.h"
 
-std::vector<char *> Utils::to_c_string(std::vector<std::string> &vec)
+std::vector<const char *> Utils::to_c_string(const std::vector<std::string> &vec)
 {
-  std::vector<char *> c_strs;
+  std::vector<const char *> c_strs;
   c_strs.reserve(vec.size() + 1);
   for (auto &str : vec)
   {
-    c_strs.push_back(str.data());
+    c_strs.push_back(str.c_str());
   }
   c_strs.push_back(nullptr);
   return c_strs;
