@@ -16,6 +16,7 @@ This project is intended as a learning exercise to understand how Unix shells wo
 - Parent process waits for child completion
 - Built-in `exit` command
 - Basic `cd` command support
+- Input redirection `>` command support
 
 ---
 
@@ -52,7 +53,7 @@ This project is intended as a learning exercise to understand how Unix shells wo
 Compile using g++:
 
 ```bash
-g++ -std=c++20 main.cpp lexer/lexer.cpp parser/parser.cpp -o main
+g++ -std=c++20 main.cpp lexer/lexer.cpp parser/parser.cpp executor/executor.cpp utils/utils.cpp -o main
 ```
 
 ---
@@ -96,7 +97,7 @@ rubix >> exit
 This is an educational shell and currently does **not** support:
 
 - Pipes (`|`)
-- Input/output redirection (`>`, `<`, `>>`)
+- output redirection (`<`, `>>`)
 - Background processes (`&`)
 - Command history
 - Tab completion
