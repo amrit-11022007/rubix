@@ -16,7 +16,7 @@ This project is intended as a learning exercise to understand how Unix shells wo
 - Parent process waits for child completion
 - Built-in `exit` command
 - Basic `cd` command support
-- Input redirection `>` command support
+- Input and output redirections (`>`, `<`) command support
 
 ---
 
@@ -97,7 +97,6 @@ rubix >> exit
 This is an educational shell and currently does **not** support:
 
 - Pipes (`|`)
-- output redirection (`<`, `>>`)
 - Background processes (`&`)
 - Command history
 - Tab completion
